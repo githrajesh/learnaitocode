@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virat Kohli — The King of Cricket</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #7A6230;
+    --cream: #F5EDD6;
+    --ink: #0D0D0D;
+    --ink2: #1A1A1A;
+    --muted: #5A5A5A;
+    --red: #C41230;
+    --red-dark: #8A0C22;
+    --blue-india: #002D72;
+    --white: #FAFAFA;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--ink);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 4rem;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1.4rem; letter-spacing: 0.12em;
+    color: var(--gold); text-transform: uppercase;
+  }
+  nav ul { display: flex; gap: 2.5rem; list-style: none; }
+  nav ul a {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--white); text-decoration: none;
+    opacity: 0.7; transition: opacity 0.2s, color 0.2s;
+  }
+  nav ul a:hover { opacity: 1; color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 4rem 5rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      linear-gradient(to top, rgba(13,13,13,1) 0%, rgba(13,13,13,0.5) 50%, rgba(13,13,13,0.2) 100%),
+      linear-gradient(to right, rgba(13,13,13,0.8) 0%, transparent 60%);
+    background-color: #1a0a10;
+  }
+  .hero-image {
+    position: absolute; right: 0; top: 0; height: 100%; width: 65%;
+    object-fit: cover; object-position: center top;
+    opacity: 0.6; z-index: 0;
+    mask-image: linear-gradient(to left, rgba(0,0,0,0.7) 50%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.7) 50%, transparent 100%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 660px; }
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 40px; height: 2px; background: var(--gold);
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 900; line-height: 0.92;
+    color: var(--white); margin-bottom: 0.3rem;
+  }
+  .hero-name span { color: var(--gold); font-style: italic; }
+  .hero-subtitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1.2rem, 3vw, 2rem); font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--cream); opacity: 0.75; margin-bottom: 2rem;
+  }
+  .hero-tagline {
+    font-size: 1rem; font-weight: 300; line-height: 1.7;
+    color: rgba(255,255,255,0.65); max-width: 500px; margin-bottom: 3rem;
+  }
+  .hero-stats {
+    display: flex; gap: 3rem;
+  }
+  .hero-stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem; font-weight: 900; color: var(--gold); line-height: 1;
+  }
+  .hero-stat-lbl {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 4px;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; right: 4rem; z-index: 1;
+    writing-mode: vertical-rl; font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: rgba(255,255,255,0.35);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-scroll::after {
+    content: ''; display: block; width: 1px; height: 60px; background: var(--border);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;
+  }
+  .section-label::after {
+    content: ''; display: block; flex: 1; max-width: 40px; height: 1px; background: var(--gold-dim);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700;
+    line-height: 1.15; margin-bottom: 1.5rem;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--ink2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .about-text p {
+    font-size: 1rem; font-weight: 300; line-height: 1.85;
+    color: rgba(255,255,255,0.65); margin-bottom: 1.2rem;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .about-img-deco {
+    position: absolute; top: -20px; left: -20px;
+    width: 80%; height: 80%; border: 1px solid var(--border);
+    border-radius: 4px; pointer-events: none;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+  }
+  .about-quote {
+    margin: 2rem 0;
+    padding: 1.5rem 2rem;
+    border-left: 3px solid var(--gold);
+    background: rgba(201,168,76,0.04);
+    border-radius: 0 4px 4px 0;
+  }
+  .about-quote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1.05rem; line-height: 1.7;
+    color: var(--cream) !important; margin-bottom: 0.5rem !important;
+  }
+  .about-quote cite {
+    font-size: 0.78rem; letter-spacing: 0.1em; color: var(--gold); font-style: normal;
+  }
+
+  /* ── MILESTONES ── */
+  #milestones { background: var(--ink); }
+  .milestones-inner { max-width: 1100px; margin: 0 auto; }
+  .timeline {
+    position: relative; margin-top: 3.5rem;
+  }
+  .timeline-line {
+    position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
+    background: var(--border); transform: translateX(-50%);
+  }
+  .timeline-item {
+    display: grid; grid-template-columns: 1fr 60px 1fr;
+    gap: 0; margin-bottom: 3.5rem; align-items: center;
+  }
+  .timeline-item:nth-child(odd) .t-content { grid-column: 1; text-align: right; padding-right: 2.5rem; }
+  .timeline-item:nth-child(odd) .t-empty   { grid-column: 3; }
+  .timeline-item:nth-child(even) .t-content{ grid-column: 3; text-align: left; padding-left: 2.5rem; }
+  .timeline-item:nth-child(even) .t-empty  { grid-column: 1; }
+  .t-dot {
+    grid-column: 2; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 4px;
+  }
+  .t-dot-circle {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid var(--gold); background: var(--ink);
+    box-shadow: 0 0 12px rgba(201,168,76,0.3);
+  }
+  .t-year {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 700; color: var(--gold); letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .t-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem;
+  }
+  .t-content p {
+    font-size: 0.88rem; font-weight: 300; line-height: 1.65;
+    color: rgba(255,255,255,0.55);
+  }
+  .t-badge {
+    display: inline-block; font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 2px; margin-bottom: 0.6rem;
+  }
+  .t-badge.gold { background: rgba(201,168,76,0.15); color: var(--gold-light); border: 1px solid rgba(201,168,76,0.3); }
+  .t-badge.red  { background: rgba(196,18,48,0.15);  color: #F08090; border: 1px solid rgba(196,18,48,0.3); }
+  .t-badge.blue { background: rgba(0,45,114,0.3);    color: #8AB0E8; border: 1px solid rgba(0,45,114,0.5); }
+
+  /* ── STATS ── */
+  #stats {
+    background: linear-gradient(135deg, #0f0610 0%, #0a0a0a 50%, #060915 100%);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .stats-inner { max-width: 1200px; margin: 0 auto; }
+  .stats-tabs {
+    display: flex; gap: 0; margin-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .stats-tab {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; padding: 0.8rem 2rem; cursor: pointer;
+    color: rgba(255,255,255,0.4); border-bottom: 2px solid transparent;
+    transition: all 0.2s; margin-bottom: -1px; background: none; border-top: none; border-left: none; border-right: none;
+  }
+  .stats-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .stats-panel { display: none; }
+  .stats-panel.active { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .stat-card {
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1.8rem; transition: background 0.2s;
+  }
+  .stat-card:hover { background: rgba(201,168,76,0.05); }
+  .stat-card-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3rem; font-weight: 900; color: var(--gold); line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-card-label {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: rgba(255,255,255,0.45);
+  }
+  .stat-card-sub {
+    font-size: 0.78rem; color: rgba(255,255,255,0.25); margin-top: 0.5rem;
+  }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--ink2); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 12px;
+    max-width: 1200px; margin: 3rem auto 0;
+  }
+  .gallery-item {
+    overflow: hidden; border-radius: 3px; position: relative;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-item:hover img { transform: scale(1.04); }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block; transition: transform 0.5s ease;
+  }
+  .gallery-overlay {
+    position: absolute; inset: 0; background: rgba(13,13,13,0.7);
+    display: flex; align-items: flex-end; padding: 1.5rem;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .gallery-caption {
+    font-size: 0.82rem; font-weight: 500; color: var(--white); line-height: 1.4;
+  }
+  .gallery-caption span { display: block; font-size: 0.72rem; color: var(--gold); margin-bottom: 0.2rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .g1 { grid-column: 1/8; grid-row: 1; min-height: 320px; }
+  .g2 { grid-column: 8/13; grid-row: 1; min-height: 320px; }
+  .g3 { grid-column: 1/5; grid-row: 2; min-height: 260px; }
+  .g4 { grid-column: 5/9; grid-row: 2; min-height: 260px; }
+  .g5 { grid-column: 9/13; grid-row: 2; min-height: 260px; }
+  .g6 { grid-column: 1/6; grid-row: 3; min-height: 240px; }
+  .g7 { grid-column: 6/13; grid-row: 3; min-height: 240px; }
+
+  /* ── VIDEOS ── */
+  #videos { background: var(--ink); }
+  .videos-inner { max-width: 1200px; margin: 0 auto; }
+  .videos-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem;
+  }
+  .video-card {
+    border-radius: 4px; overflow: hidden;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.03);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .video-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+  .video-thumb {
+    position: relative; aspect-ratio: 16/9; overflow: hidden;
+    background: #111;
+  }
+  .video-thumb iframe {
+    width: 100%; height: 100%; border: none; display: block;
+  }
+  .video-info { padding: 1rem 1.2rem; }
+  .video-tag {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .video-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem; font-weight: 700; color: var(--white); line-height: 1.4;
+  }
+
+  /* ── AWARDS ── */
+  #awards { background: var(--ink2); }
+  .awards-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    max-width: 1100px; margin: 3rem auto 0;
+  }
+  .award-card {
+    padding: 2rem; border-radius: 4px;
+    background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+    position: relative; overflow: hidden; transition: background 0.2s;
+  }
+  .award-card:hover { background: rgba(201,168,76,0.05); }
+  .award-card::before {
+    content: attr(data-year);
+    position: absolute; top: -10px; right: 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 5rem; font-weight: 900; color: rgba(201,168,76,0.06);
+    line-height: 1; pointer-events: none;
+  }
+  .award-icon {
+    font-size: 1.5rem; margin-bottom: 1rem;
+  }
+  .award-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem;
+  }
+  .award-body {
+    font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.6;
+  }
+  .award-year {
+    display: inline-block; font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); margin-top: 1rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); border-top: 1px solid var(--border);
+    padding: 3rem 4rem; text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem; font-weight: 900; color: var(--gold);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .footer-sub {
+    font-size: 0.78rem; color: rgba(255,255,255,0.25);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow  { animation: fadeUp 0.7s ease both 0.2s; }
+  .hero-name     { animation: fadeUp 0.7s ease both 0.4s; }
+  .hero-subtitle { animation: fadeUp 0.7s ease both 0.55s; }
+  .hero-tagline  { animation: fadeUp 0.7s ease both 0.7s; }
+  .hero-stats    { animation: fadeUp 0.7s ease both 0.85s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    nav ul { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 0 1.5rem 4rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-img-wrap { order: -1; }
+    .timeline-line { left: 20px; }
+    .timeline-item { grid-template-columns: 40px 1fr; }
+    .timeline-item:nth-child(odd) .t-content,
+    .timeline-item:nth-child(even) .t-content { grid-column: 2; text-align: left; padding: 0 0 0 1.5rem; }
+    .timeline-item:nth-child(odd) .t-empty,
+    .timeline-item:nth-child(even) .t-empty { display: none; }
+    .t-dot { grid-column: 1; }
+    .stats-panel.active { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .g1,.g2,.g3,.g4,.g5,.g6,.g7 { grid-column: auto; grid-row: auto; min-height: 200px; }
+    .videos-grid { grid-template-columns: 1fr; }
+    .awards-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">Virat Kohli</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#milestones">Milestones</a></li>
+    <li><a href="#stats">Stats</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#videos">Moments</a></li>
+    <li><a href="#awards">Awards</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <!-- Real Wikimedia Commons image of Virat Kohli (public domain / fair use editorial) -->
+  <img class="hero-image"
+    src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Virat_Kohli_celebrating_against_South_Africa.jpg/800px-Virat_Kohli_celebrating_against_South_Africa.jpg"
+    alt="Virat Kohli"
+    onerror="this.style.display='none'">
+  <div class="hero-content">
+    <div class="hero-eyebrow">The King of Cricket</div>
+    <h1 class="hero-name">Virat<br><span>Kohli</span></h1>
+    <div class="hero-subtitle">Run Machine · Chase Master · Legend</div>
+    <p class="hero-tagline">
+      Born 5 November 1988 in New Delhi. Considered one of the greatest batsmen in 
+      the history of cricket — the only player ever to earn 900+ rating points across 
+      all three formats of the game.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">82</div>
+        <div class="hero-stat-lbl">Int'l Centuries</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">27K+</div>
+        <div class="hero-stat-lbl">Int'l Runs</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">5</div>
+        <div class="hero-stat-lbl">ICC Trophies</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">Biography</div>
+      <h2 class="section-title">The Making of a <em>Legend</em></h2>
+      <p>
+        Virat Kohli rose from the streets of Delhi to become the most feared batsman 
+        of his generation. Raised in Uttam Nagar, he joined the West Delhi Cricket 
+        Academy at age nine — a decision that would reshape Indian cricket forever.
+      </p>
+      <div class="about-quote">
+        <p>"Self-belief and hard work will always earn you success."</p>
+        <cite>— Virat Kohli</cite>
+      </div>
+      <p>
+        Captaining India's Under-19 side to World Cup glory in 2008, Kohli debuted 
+        for the senior team that same year. What followed was an unprecedented run of 
+        dominance across Test, ODI and T20 cricket spanning nearly two decades.
+      </p>
+      <p>
+        Off the field, Kohli is married to Bollywood actress Anushka Sharma. Together 
+        they have two children — daughter Vamika (born 2021) and son Akaay (born 2024). 
+        He is also one of sport's most commercially successful athletes, with an 
+        estimated net worth exceeding ₹1,050 crore.
+      </p>
+    </div>
+    <div class="about-img-wrap">
+      <div class="about-img-deco"></div>
+      <img class="about-img"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Virat_Kohli_during_the_third_and_last_one_day_international_cricket_match_between_India_and_New_Zealand.jpg/400px-Virat_Kohli_during_the_third_and_last_one_day_international_cricket_match_between_India_and_New_Zealand.jpg"
+        alt="Virat Kohli batting"
+        onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Virat_Kohli_celebrating_against_South_Africa.jpg/400px-Virat_Kohli_celebrating_against_South_Africa.jpg'">
+    </div>
+  </div>
+</section>
+
+<!-- MILESTONES -->
+<section id="milestones">
+  <div class="milestones-inner">
+    <div class="section-label">Career Milestones</div>
+    <h2 class="section-title">A Journey of <em>Records</em></h2>
+    <div class="timeline">
+      <div class="timeline-line"></div>
+
+      <div class="timeline-item">
+        <div class="t-content">
+          <span class="t-badge blue">Youth</span>
+          <h3>U-19 World Cup Captain</h3>
+          <p>Led India to victory at the ICC Under-19 World Cup in Malaysia, defeating South Africa in the final. Earned an IPL contract with Royal Challengers Bangalore for $30,000.</p>
+        </div>
+        <div class="t-dot"><div class="t-dot-circle"></div><div class="t-year">2008</div></div>
+        <div class="t-empty"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="t-empty"></div>
+        <div class="t-dot"><div class="t-dot-circle"></div><div class="t-year">2011</div></div>
+        <div class="t-content">
+          <span class="t-badge blue">ICC Trophy</span>
+          <h3>2011 ODI World Cup Winner</h3>
+          <p>Scored in the final vs Sri Lanka and stitched a crucial partnership with Gautam Gambhir that set India on the path to an iconic victory at Wankhede Stadium.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="t-content">
+          <span class="t-badge gold">Record</span>
+          <h3>ICC ODI Player of the Year</h3>
+          <p>Won the ICC ODI Player of the Year award for the first time — the beginning of an era of unprecedented individual dominance in world cricket.</p>
+        </div>
+        <div class="t-dot"><div class="t-dot-circle"></div><div class="t-year">2012</div></div>
+        <div class="t-empty"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="t-empty"></div>
+        <div class="t-dot"><div class="t-dot-circle"></div><div class="t-year">2013</div></div>
+        <div class="t-content">
+          <span class="t-badge blue">ICC Trophy</span>
+          <h3>Champions Trophy Winner & No. 1 ODI</h3>
+          <p>Won the ICC Champions Trophy with India and reached No. 1 in ICC ODI rankings for the first time. Awarded the Arjuna Award by the Government of India.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="t-content">
+          <span class="t-badge red">Captaincy</span>
+          <h3>Appointed Test Captain</h3>
+          <p>Following MS Dhoni's retirement from Test cricket, Kohli took over as India's Test captain — going on to become the most successful Test captain in Indian history.</p>
+        </div>
+        <div class="t-dot"><div class="t-dot-circle"></div><div class="t-year">2014</div></div>
+        <div class="t-empty"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="t-empty"></div>
+        <div class="t-dot"><div class="t-dot-circle"></div><div class="t-year">2016</div></div>
+        <div class="t-content">
+          <span class="t-badge gold">Record</span>
+          <h3>IPL Masterclass — 973 Runs in a Season</h3>
+          <p>Produced one of cricket's greatest individual seasons, smashing 973 runs in a single IPL season — a record that still stands. Also won the ICC World T20 Player of the Tournament.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="t-content">
+          <span class="t-badge gold">Triple Award</span>
+          <h3>ICC Triple Crown</h3>
+          <p>Became the first player to win Sir Garfield Sobers Trophy (Cricketer of the Year), ICC Test Player of the Year and ICC ODI Player of the Year all in the same 12-month span.</p>
+        </div>
+        <div class="t-dot"><div class="t-dot-circle"></div><div class="t-year">2017–18</div></div>
+        <div class="t-empty"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="t-empty"></div>
+        <div class="t-dot"><div class="t-dot-circle"></div><div class="t-year">2018–19</div></div>
+        <div class="t-content">
+          <span class="t-badge red">Historic</span>
+          <h3>First Test Series Win in Australia</h3>
+          <p>Led India to their first-ever Test series victory on Australian soil — a historic 2-1 triumph that cemented Kohli's legacy as a generational captain.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="t-content">
+          <span class="t-badge gold">Record</span>
+          <h3>50th ODI Century — Breaking Tendulkar's Record</h3>
+          <p>Scored his 50th ODI century in the 2023 World Cup semi-final against New Zealand at Wankhede — with Sachin Tendulkar watching from the stands — surpassing the great man's record of 49.</p>
+        </div>
+        <div class="t-dot"><div class="t-dot-circle"></div><div class="t-year">2023</div></div>
+        <div class="t-empty"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="t-empty"></div>
+        <div class="t-dot"><div class="t-dot-circle"></div><div class="t-year">2024</div></div>
+        <div class="t-content">
+          <span class="t-badge blue">ICC Trophy</span>
+          <h3>T20 World Cup — Player of the Final</h3>
+          <p>Scored a match-winning 76 off 59 balls in the T20 World Cup final against South Africa in Barbados, guiding India to their second T20 title. Announced retirement from T20Is immediately after.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="t-content">
+          <span class="t-badge blue">ICC Trophy</span>
+          <h3>2025 Champions Trophy Winner</h3>
+          <p>Scored a century against Pakistan and a vital fifty in the semi-final vs Australia. Became the fastest to 14,000 ODI runs during the tournament as India claimed the title.</p>
+        </div>
+        <div class="t-dot"><div class="t-dot-circle"></div><div class="t-year">2025</div></div>
+        <div class="t-empty"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-inner">
+    <div class="section-label">By the Numbers</div>
+    <h2 class="section-title">Career <em>Statistics</em></h2>
+    <div class="stats-tabs">
+      <button class="stats-tab active" onclick="showTab('odi')">ODI</button>
+      <button class="stats-tab" onclick="showTab('test')">Tests</button>
+      <button class="stats-tab" onclick="showTab('t20')">T20I</button>
+      <button class="stats-tab" onclick="showTab('ipl')">IPL</button>
+    </div>
+    <div id="tab-odi" class="stats-panel active">
+      <div class="stat-card"><div class="stat-card-num">14,797</div><div class="stat-card-label">Runs Scored</div><div class="stat-card-sub">In 311 matches</div></div>
+      <div class="stat-card"><div class="stat-card-num">51</div><div class="stat-card-label">Centuries</div><div class="stat-card-sub">Most in ODI history</div></div>
+      <div class="stat-card"><div class="stat-card-num">59.0</div><div class="stat-card-label">Average</div><div class="stat-card-sub">Among the highest ever</div></div>
+      <div class="stat-card"><div class="stat-card-num">72</div><div class="stat-card-label">Half-Centuries</div><div class="stat-card-sub">183 innings</div></div>
+    </div>
+    <div id="tab-test" class="stats-panel">
+      <div class="stat-card"><div class="stat-card-num">9,230</div><div class="stat-card-label">Runs Scored</div><div class="stat-card-sub">In 123 matches</div></div>
+      <div class="stat-card"><div class="stat-card-num">30</div><div class="stat-card-label">Centuries</div><div class="stat-card-sub">Including 7 doubles</div></div>
+      <div class="stat-card"><div class="stat-card-num">46.85</div><div class="stat-card-label">Average</div><div class="stat-card-sub">Retired May 2025</div></div>
+      <div class="stat-card"><div class="stat-card-num">254*</div><div class="stat-card-label">Highest Score</div><div class="stat-card-sub">vs South Africa, 2019</div></div>
+    </div>
+    <div id="tab-t20" class="stats-panel">
+      <div class="stat-card"><div class="stat-card-num">4,188</div><div class="stat-card-label">Runs Scored</div><div class="stat-card-sub">In 125 matches</div></div>
+      <div class="stat-card"><div class="stat-card-num">48.70</div><div class="stat-card-label">Average</div><div class="stat-card-sub">Highest among T20I greats</div></div>
+      <div class="stat-card"><div class="stat-card-num">1</div><div class="stat-card-label">Century</div><div class="stat-card-sub">+ 38 half-centuries</div></div>
+      <div class="stat-card"><div class="stat-card-num">900+</div><div class="stat-card-label">ICC Peak Rating</div><div class="stat-card-sub">All 3 formats — unique</div></div>
+    </div>
+    <div id="tab-ipl" class="stats-panel">
+      <div class="stat-card"><div class="stat-card-num">8,509</div><div class="stat-card-label">Runs Scored</div><div class="stat-card-sub">Most in IPL history</div></div>
+      <div class="stat-card"><div class="stat-card-num">8</div><div class="stat-card-label">Centuries</div><div class="stat-card-sub">Most in IPL history</div></div>
+      <div class="stat-card"><div class="stat-card-num">973</div><div class="stat-card-label">Runs — One Season</div><div class="stat-card-sub">IPL 2016, all-time record</div></div>
+      <div class="stat-card"><div class="stat-card-num">17+</div><div class="stat-card-label">Seasons</div><div class="stat-card-sub">Sole franchise — RCB</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-label">Visual Legacy</div>
+  <h2 class="section-title" style="margin-bottom:0.5rem;">Defining <em>Moments</em></h2>
+  <p style="font-size:0.9rem;color:rgba(255,255,255,0.4);margin-bottom:0">Hover over images to reveal the story behind each moment.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item g1">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Virat_Kohli_celebrating_against_South_Africa.jpg/800px-Virat_Kohli_celebrating_against_South_Africa.jpg"
+        alt="Kohli celebration"
+        onerror="this.parentElement.style.background='#1a0a10'">
+      <div class="gallery-overlay">
+        <div class="gallery-caption">
+          <span>Celebration</span>
+          The roar that silences stadiums — Kohli's trademark century celebration
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item g2">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Virat_Kohli_during_the_third_and_last_one_day_international_cricket_match_between_India_and_New_Zealand.jpg/400px-Virat_Kohli_during_the_third_and_last_one_day_international_cricket_match_between_India_and_New_Zealand.jpg"
+        alt="Kohli batting vs NZ">
+      <div class="gallery-overlay">
+        <div class="gallery-caption">
+          <span>ODI Cricket · India vs New Zealand</span>
+          Kohli's masterful stroke play — 51 ODI centuries and counting
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item g3" style="background: linear-gradient(135deg, #0a0010, #100020); display:flex; align-items:center; justify-content:center;">
+      <div style="text-align:center; padding:2rem;">
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:5rem; font-weight:900; color:var(--gold); line-height:1;">765</div>
+        <div style="font-size:0.8rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-top:0.5rem;">Runs — 2023 World Cup</div>
+        <div style="font-size:0.72rem; color:rgba(255,255,255,0.3); margin-top:0.5rem;">Player of the Tournament</div>
+      </div>
+    </div>
+    <div class="gallery-item g4" style="background: linear-gradient(135deg, #060a20, #0a1040); display:flex; align-items:center; justify-content:center;">
+      <div style="text-align:center; padding:2rem;">
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:5rem; font-weight:900; color:#5B8FD4; line-height:1;">254*</div>
+        <div style="font-size:0.8rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-top:0.5rem;">Highest Test Score</div>
+        <div style="font-size:0.72rem; color:rgba(255,255,255,0.3); margin-top:0.5rem;">vs South Africa · Pune · 2019</div>
+      </div>
+    </div>
+    <div class="gallery-item g5" style="background: linear-gradient(135deg, #200010, #300010); display:flex; align-items:center; justify-content:center;">
+      <div style="text-align:center; padding:2rem;">
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:5rem; font-weight:900; color:var(--red); line-height:1;">#1</div>
+        <div style="font-size:0.8rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-top:0.5rem;">All 3 ICC Formats</div>
+        <div style="font-size:0.72rem; color:rgba(255,255,255,0.3); margin-top:0.5rem;">Only player ever — 900+ rating</div>
+      </div>
+    </div>
+    <div class="gallery-item g6" style="background: linear-gradient(135deg, #1a1000, #0d0800); display:flex; align-items:center; justify-content:center;">
+      <div style="text-align:center; padding:2rem;">
+        <div style="font-family:'Playfair Display',serif; font-size:1.8rem; font-style:italic; color:var(--gold); line-height:1.3; margin-bottom:1rem;">"The Chase Master"</div>
+        <div style="font-size:0.82rem; color:rgba(255,255,255,0.45); line-height:1.65;">
+          Kohli holds more centuries in run chases<br>than any other batter in history — earning<br>his most beloved nickname on the global stage.
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item g7" style="background: linear-gradient(135deg, #050a15, #0a1020); display:flex; align-items:center; justify-content:center; gap: 3rem; flex-wrap: wrap;">
+      <div style="text-align:center;">
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:3.5rem; font-weight:900; color:var(--gold);">5</div>
+        <div style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.4);">ICC Trophies</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:3.5rem; font-weight:900; color:#5B8FD4;">40</div>
+        <div style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.4);">Test Wins as Captain</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:3.5rem; font-weight:900; color:var(--red);">82</div>
+        <div style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.4);">Int'l Centuries</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="videos-inner">
+    <div class="section-label">Watch & Relive</div>
+    <h2 class="section-title">Iconic <em>Moments on Film</em></h2>
+    <div class="videos-grid">
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe
+            src="https://www.youtube.com/embed/bKJMEIQ6EiM"
+            title="Virat Kohli 50th ODI Century"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy">
+          </iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">2023 ODI World Cup · Semi-Final</div>
+          <div class="video-title">The Historic 50th ODI Century — Breaking Tendulkar's Record</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe
+            src="https://www.youtube.com/embed/7rr49_4THEU"
+            title="Kohli T20 World Cup Final 2024"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy">
+          </iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">T20 World Cup Final 2024 · Barbados</div>
+          <div class="video-title">76 off 59 — Kohli's Match-Winning Knock in the T20 World Cup Final</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe
+            src="https://www.youtube.com/embed/4VXHVE5pRIA"
+            title="Virat Kohli IPL 2016"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy">
+          </iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">IPL 2016 · Royal Challengers Bangalore</div>
+          <div class="video-title">The Greatest IPL Season Ever — 973 Runs in 16 Matches</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-label">Honours & Recognition</div>
+  <h2 class="section-title">Awards & <em>Accolades</em></h2>
+  <div class="awards-grid">
+    <div class="award-card" data-year="2013">
+      <div class="award-icon">🏅</div>
+      <div class="award-name">Arjuna Award</div>
+      <div class="award-body">India's highest honour for outstanding achievement in national sports, awarded by the Government of India.</div>
+      <div class="award-year">2013</div>
+    </div>
+    <div class="award-card" data-year="2017">
+      <div class="award-icon">🎖</div>
+      <div class="award-name">Padma Shri</div>
+      <div class="award-body">India's fourth-highest civilian award, recognising Kohli's distinguished service to the nation through cricket.</div>
+      <div class="award-year">2017</div>
+    </div>
+    <div class="award-card" data-year="2018">
+      <div class="award-icon">🏆</div>
+      <div class="award-name">Khel Ratna Award</div>
+      <div class="award-body">India's highest sporting honour — the Rajiv Gandhi Khel Ratna — presented for his remarkable achievements in international cricket.</div>
+      <div class="award-year">2018</div>
+    </div>
+    <div class="award-card" data-year="2018">
+      <div class="award-icon">🌍</div>
+      <div class="award-name">TIME 100 Most Influential</div>
+      <div class="award-body">Named among TIME Magazine's 100 Most Influential People in the World, recognising his global sporting and cultural impact.</div>
+      <div class="award-year">2018</div>
+    </div>
+    <div class="award-card" data-year="2020">
+      <div class="award-icon">🏅</div>
+      <div class="award-name">ICC Male Cricketer of the Decade</div>
+      <div class="award-body">The International Cricket Council named Kohli the Male Cricketer of the Decade (2011–2020) for his unparalleled consistency across formats.</div>
+      <div class="award-year">2020</div>
+    </div>
+    <div class="award-card" data-year="2017">
+      <div class="award-icon">🏆</div>
+      <div class="award-name">Sir Garfield Sobers Trophy</div>
+      <div class="award-body">ICC Cricketer of the Year — won in 2017 and 2018 consecutively, becoming only the second player ever to win it in back-to-back years.</div>
+      <div class="award-year">2017 & 2018</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Virat Kohli</div>
+  <p class="footer-sub">Born 5 November 1988 · New Delhi, India · The King of Cricket</p>
+  <p style="font-size:0.72rem; color:rgba(255,255,255,0.15); margin-top:1.5rem;">Portfolio page · For informational & fan purposes · Stats sourced from ESPNcricinfo, BCCI & Wikipedia</p>
+</footer>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.stats-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.stats-panel').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+
+  // Intersection Observer for subtle fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.timeline-item, .stat-card, .award-card, .video-card, .gallery-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
